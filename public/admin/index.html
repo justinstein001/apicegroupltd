@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Portal | APICE GROUP LTD</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- ================= AUTH VIEW ================= -->
+  <div id="loginView" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="brand-badge"><i class="fa-solid fa-shield-halved"></i></div>
+        <h2>APICE GROUP LTD</h2>
+        <p>Administrative Control Center</p>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="adminEmail"><i class="fa-solid fa-envelope"></i> Email Address</label>
+          <input type="email" id="adminEmail" required placeholder="admin@apicegroup.rw" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="adminPassword"><i class="fa-solid fa-lock"></i> Password</label>
+          <input type="password" id="adminPassword" required placeholder="••••••••••••" autocomplete="current-password">
+        </div>
+        <button type="submit" id="loginBtn" class="btn-primary w-full">
+          <span class="btn-text">Sign In to Dashboard</span>
+          <span class="btn-spinner" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></span>
+        </button>
+        <div id="loginError" class="alert-box error" style="display:none;"></div>
+      </form>
+      <div class="auth-footer">
+        <a href="../" target="_blank"><i class="fa-solid fa-arrow-left"></i> Return to Public Website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DASHBOARD APP VIEW ================= -->
+  <div id="appView" class="app-container" style="display:none;">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon"><i class="fa-solid fa-city"></i></div>
+        <div class="brand-info">
+          <h3>APICE GROUP</h3>
+          <small>Admin Portal</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-tab="overview">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Overview</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="projects">
+          <i class="fa-solid fa-diagram-project"></i>
+          <span>Projects</span>
+          <span class="badge" id="sidebarProjectCount">0</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="services">
+          <i class="fa-solid fa-screwdriver-wrench"></i>
+          <span>Services</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="site">
+          <i class="fa-solid fa-photo-film"></i>
+          <span>Site Images</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="messages">
+          <i class="fa-solid fa-inbox"></i>
+          <span>Messages</span>
+          <span class="badge badge-warning" id="sidebarUnreadBadge" style="display:none;">0</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="user-avatar"><i class="fa-solid fa-user-gear"></i></div>
+          <div class="user-details">
+            <span class="user-name" id="adminNameDisplay">Administrator</span>
+            <small class="user-email" id="adminEmailDisplay">admin@apicegroup.rw</small>
+          </div>
+        </div>
+        <div class="sidebar-actions">
+          <a href="../" target="_blank" class="btn-sidebar" title="View Public Website">
+            <i class="fa-solid fa-globe"></i>
+          </a>
+          <button id="logoutBtn" class="btn-sidebar btn-logout" title="Sign Out">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileSidebarToggle" class="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
+          <h1 id="pageTitle">Dashboard Overview</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="status-indicator">
+            <span class="pulse-dot"></span> System Operational
+          </span>
+        </div>
+      </header>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="tab-pane active">
+        <!-- Metric Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon blue"><i class="fa-solid fa-building-circle-check"></i></div>
+            <div class="metric-data">
+              <span class="metric-label">Active Projects</span>
+              <h2 id="statProjects">0</h2>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon gold"><i class="fa-solid fa-images"></i></div>
+            <div class="metric-data">
+              <span class="metric-label">Photos &amp; Videos</span>
+              <h2 id="statMedia">0</h2>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon dark"><i class="fa-solid fa-envelope-open-text"></i></div>
+            <div class="metric-data">
+              <span class="metric-label">Total Inquiries</span>
+              <h2 id="statMessages">0</h2>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon red"><i class="fa-solid fa-bell"></i></div>
+            <div class="metric-data">
+              <span class="metric-label">Unread Inquiries</span>
+              <h2 id="statUnread">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions & Recent Messages -->
+        <div class="overview-grid">
+          <div class="card recent-messages-card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Contact Inquiries</h3>
+              <button class="btn-link" data-action="switch-tab" data-tab="messages">View All Messages</button>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Sender</th>
+                      <th>Subject / Service</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentMessagesBody">
+                    <tr><td colspan="5" class="text-center">Loading recent inquiries...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card quick-actions-card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-bolt"></i> Quick Actions</h3>
+            </div>
+            <div class="card-body action-buttons">
+              <button class="btn-action" data-action="new-project">
+                <i class="fa-solid fa-plus-circle"></i>
+                <span>Publish New Project</span>
+              </button>
+              <button class="btn-action" data-action="switch-tab" data-tab="messages">
+                <i class="fa-solid fa-inbox"></i>
+                <span>Review Customer Messages</span>
+              </button>
+              <a href="../" target="_blank" class="btn-action">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span>Preview Public Website</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PROJECTS -->
+      <section id="tab-projects" class="tab-pane">
+        <div class="section-toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="projectSearchInput" placeholder="Filter projects by title or category...">
+          </div>
+          <button class="btn-primary" data-action="new-project">
+            <i class="fa-solid fa-plus"></i> Add New Project
+          </button>
+        </div>
+
+        <div class="projects-admin-grid" id="projectsAdminGrid">
+          <!-- Rendered dynamically -->
+          <div class="loading-state"><i class="fa-solid fa-spinner fa-spin"></i> Loading projects...</div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SERVICES -->
+      <section id="tab-services" class="tab-pane">
+        <p class="tab-intro">Choose a service, then manage the images shown in its window on the website: <strong>1 to 4 images</strong>. The <strong>main image</strong> is shown large on the left (and on the service card); the others appear beside it. Every upload shows a preview before it is saved.</p>
+
+        <div class="service-picker">
+          <label for="serviceSelect">Service</label>
+          <select id="serviceSelect"></select>
+        </div>
+
+        <div class="site-block" id="serviceManager">
+          <div class="loading-state"><i class="fa-solid fa-spinner fa-spin"></i> Loading services...</div>
+        </div>
+        <input type="file" id="serviceFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+      </section>
+
+      <!-- TAB 4: SITE IMAGES (hero slider, about, team) -->
+      <section id="tab-site" class="tab-pane">
+        <p class="tab-intro">Manage the main pictures of the website. Choose an image to see a preview first, then save. Photos are resized automatically for phones and computers. Deleting an uploaded picture brings back the website's original one.</p>
+
+        <div class="site-block">
+          <div class="site-block-head">
+            <div>
+              <h3><i class="fa-solid fa-panorama"></i> Hero slider <small id="heroCount"></small></h3>
+              <p class="text-muted">Background pictures of the home page. They fade one after another automatically. Landscape photos around 1920 &times; 1080 look best.</p>
+            </div>
+            <button class="btn-primary" data-action="hero-add"><i class="fa-solid fa-plus"></i> Add images</button>
+          </div>
+          <div class="hero-admin-grid" id="heroAdminGrid"></div>
+        </div>
+
+        <div class="site-block">
+          <div class="site-block-head"><div><h3><i class="fa-solid fa-building"></i> About section image</h3></div></div>
+          <div class="single-admin-grid" id="aboutAdminGrid"></div>
+        </div>
+
+        <div class="site-block">
+          <div class="site-block-head"><div><h3><i class="fa-solid fa-users"></i> Team photos</h3><p class="text-muted">Portrait photos work best (taller than wide).</p></div></div>
+          <div class="single-admin-grid" id="teamAdminGrid"></div>
+        </div>
+
+        <input type="file" id="siteFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+      </section>
+
+      <!-- TAB 5: MESSAGES -->
+      <section id="tab-messages" class="tab-pane">
+        <div class="section-toolbar">
+          <div class="filter-tabs">
+            <button class="msg-filter-btn active" data-status="">All</button>
+            <button class="msg-filter-btn" data-status="unread">Unread</button>
+            <button class="msg-filter-btn" data-status="read">Read</button>
+            <button class="msg-filter-btn" data-status="archived">Archived</button>
+          </div>
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="messageSearchInput" placeholder="Search sender, email, subject...">
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="data-table" id="messagesTable">
+                <thead>
+                  <tr>
+                    <th>Sender</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Subject / Service</th>
+                    <th>Received At</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="messagesTableBody">
+                  <tr><td colspan="7" class="text-center">Loading inquiries...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Create/Edit Project Modal -->
+  <div id="projectModal" class="modal-backdrop">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="projectModalTitle"><i class="fa-solid fa-folder-plus"></i> Add New Project</h3>
+        <button class="modal-close" data-action="close-project" aria-label="Close">&times;</button>
+      </div>
+      <form id="projectForm" enctype="multipart/form-data">
+        <input type="hidden" id="projectIdField">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="projectName">Project Title <span class="required">*</span></label>
+              <input type="text" id="projectName" name="name" required placeholder="e.g. Modern Apartment Complex, Kanombe">
+            </div>
+            <div class="form-group flex-1">
+              <label for="projectCategory">Category <span class="required">*</span></label>
+              <select id="projectCategory" name="category" required>
+                <option value="residential">Residential</option>
+                <option value="commercial">Commercial</option>
+                <option value="institutional">Institutional</option>
+                <option value="infrastructure">Infrastructure</option>
+                <option value="general">General</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="projectDescription">Project Description</label>
+            <textarea id="projectDescription" name="description" rows="4" placeholder="Detailed engineering and architectural specifications, location, scope of work..."></textarea>
+          </div>
+
+          <!-- Existing media (Edit mode only) -->
+          <div id="existingImagesSection" style="display:none;" class="form-group">
+            <label>Current photos &amp; videos <small class="text-muted">— choose the cover, or remove items</small></label>
+            <div class="existing-images-grid" id="existingImagesGrid"></div>
+          </div>
+
+          <!-- File Upload Dropzone -->
+          <div class="form-group">
+            <label id="uploadLabel">Photos &amp; Videos</label>
+            <div class="dropzone" id="projectDropzone" tabindex="0" role="button" aria-label="Choose photos and videos">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <p>Drag and drop photos or videos here, or <span>Browse</span></p>
+              <small>Photos: JPG, PNG, WEBP, GIF (max 10 MB each) &middot; Videos: MP4, MOV, WEBM (max 100 MB each)</small>
+              <input type="file" id="projectFilesInput" name="media" multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" style="display:none;">
+            </div>
+            <div class="upload-preview-list" id="uploadPreviewList"></div>
+          </div>
+
+          <div class="upload-progress" id="uploadProgress" hidden>
+            <div class="upload-progress-bar"><span id="uploadProgressFill"></span></div>
+            <small id="uploadProgressText">Uploading...</small>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-action="close-project">Cancel</button>
+          <button type="submit" id="saveProjectBtn" class="btn-primary">
+            <span class="btn-text">Save Project</span>
+            <span class="btn-spinner" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i> Saving...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Message Detail Modal -->
+  <div id="messageDetailModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-envelope-open"></i> Message Details</h3>
+        <button class="modal-close" data-action="close-message" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="messageDetailBody">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="modal-footer" id="messageDetailFooter">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Album Viewer Modal -->
+  <div id="albumModal" class="modal-backdrop">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="albumModalTitle"><i class="fa-solid fa-images"></i> Project Album</h3>
+        <button class="modal-close" data-action="close-album" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="album-viewer-grid" id="albumViewerGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image preview before saving -->
+  <div id="imagePreviewModal" class="modal-backdrop">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="imagePreviewTitle"><i class="fa-solid fa-eye"></i> Preview</h3>
+        <button class="modal-close" data-action="close-preview" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="preview-stage" id="imagePreviewGrid"></div>
+        <div class="upload-progress" id="imagePreviewProgress" hidden>
+          <div class="upload-progress-bar"><span id="imagePreviewFill"></span></div>
+          <small id="imagePreviewText">Uploading...</small>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-action="close-preview">Cancel</button>
+        <button type="button" class="btn-primary" id="imagePreviewSave"><i class="fa-solid fa-floppy-disk"></i> <span id="imagePreviewSaveText">Save</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="../config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
