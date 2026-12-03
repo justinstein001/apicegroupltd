@@ -25,12 +25,27 @@
       <form id="loginForm" class="auth-form">
         <div class="form-group">
           <label for="adminEmail"><i class="fa-solid fa-envelope"></i> Email Address</label>
-          <input type="email" id="adminEmail" required placeholder="admin@apicegroup.rw" autocomplete="email">
+          <input type="email" id="adminEmail" required placeholder="admin@apicegroup.rw" autocomplete="off">
         </div>
-        <div class="form-group">
-          <label for="adminPassword"><i class="fa-solid fa-lock"></i> Password</label>
-          <input type="password" id="adminPassword" required placeholder="••••••••••••" autocomplete="current-password">
-        </div>
+       
+<div class="form-group">
+  <label for="adminPassword">
+    <i class="fa-solid fa-lock"></i> Password
+  </label>
+
+  <div class="password-field">
+    <input type="password" id="adminPassword" required
+           placeholder="Enter your password"
+           autocomplete="off">
+
+    <button type="button" class="password-toggle"
+            data-password-target="adminPassword"
+            aria-label="Show password" aria-pressed="false">
+      <i class="fa-solid fa-eye"></i>
+    </button>
+  </div>
+</div>
+
         <button type="submit" id="loginBtn" class="btn-primary w-full">
           <span class="btn-text">Sign In to Dashboard</span>
           <span class="btn-spinner" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i></span>
@@ -79,6 +94,10 @@
           <span>Messages</span>
           <span class="badge badge-warning" id="sidebarUnreadBadge" style="display:none;">0</span>
         </a>
+        <a href="#" class="nav-item" data-tab="settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+       </a>
       </nav>
 
       <div class="sidebar-footer">
@@ -298,6 +317,93 @@
           </div>
         </div>
       </section>
+     
+<!-- TAB 6: SETTINGS -->
+<section id="tab-settings" class="tab-pane">
+  <div class="site-block">
+    <div class="site-block-head">
+      <div>
+        <h3><i class="fa-solid fa-palette"></i> Appearance</h3>
+        <p class="text-muted">Customize the color appearance.</p>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="settings-row">
+        <div>
+          <strong>Dashboard theme</strong>
+          <p class="text-muted">Switch between Light and Dark mode.</p>
+        </div>
+        <button type="button" id="themeToggle" class="btn-secondary">
+          <i class="fa-solid fa-moon"></i> Dark Mode
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-block">
+    <div class="site-block-head">
+      <div>
+        <h3><i class="fa-solid fa-lock"></i> Change Password</h3>
+        <p class="text-muted">Update your administrator account password.</p>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <form id="changePasswordForm" class="settings-form">
+
+        <div class="form-group">
+          <label for="currentPassword">Current Password</label>
+          <div class="password-field">
+            <input type="password" id="currentPassword"
+                   autocomplete="current-password" required>
+            <button type="button" class="password-toggle"
+                    data-password-target="currentPassword"
+                    aria-label="Show password" aria-pressed="false">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <div class="password-field">
+            <input type="password" id="newPassword"
+                   autocomplete="new-password" minlength="12" required>
+            <button type="button" class="password-toggle"
+                    data-password-target="newPassword"
+                    aria-label="Show password" aria-pressed="false">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+          <small class="text-muted">Use at least 12 characters.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm New Password</label>
+          <div class="password-field">
+            <input type="password" id="confirmPassword"
+                   autocomplete="new-password" minlength="12" required>
+            <button type="button" class="password-toggle"
+                    data-password-target="confirmPassword"
+                    aria-label="Show password" aria-pressed="false">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          <i class="fa-solid fa-key"></i> Update Password
+        </button>
+
+        <div id="passwordFeedback" class="alert-box"
+             style="display:none;" role="status"></div>
+
+      </form>
+    </div>
+  </div>
+</section>
+
 
     </main>
   </div>

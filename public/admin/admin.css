@@ -1521,3 +1521,351 @@ body {
 @media (max-width: 900px) {
   .service-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* dark mode styles */
+
+/* ==================================================
+   APICE GROUP LTD — ADMIN DASHBOARD THEMES
+   ================================================== */
+
+/* Light theme — default */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --theme-bg: #f8fafc;
+  --theme-surface: #ffffff;
+  --theme-surface-soft: #f1f5f9;
+  --theme-text: #1e293b;
+  --theme-text-muted: #64748b;
+  --theme-border: #e2e8f0;
+  --theme-hover: #f1f5f9;
+  --theme-input: #ffffff;
+  --theme-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+/* Dark theme */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --theme-bg: #0b1120;
+  --theme-surface: #151f30;
+  --theme-surface-soft: #1e293b;
+  --theme-text: #f1f5f9;
+  --theme-text-muted: #a3b1c2;
+  --theme-border: #334155;
+  --theme-hover: #263449;
+  --theme-input: #111b2b;
+  --theme-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+
+  --slate-900: #f1f5f9;
+  --slate-800: #e2e8f0;
+  --slate-700: #cbd5e1;
+  --slate-600: #a3b1c2;
+  --slate-500: #94a3b8;
+  --slate-400: #8494a9;
+  --slate-300: #475569;
+  --slate-200: #334155;
+  --slate-100: #263449;
+  --slate-50: #151f30;
+
+  --primary-light: #183451;
+  --success-bg: #123b31;
+  --warning-bg: #403317;
+  --danger-bg: #451f27;
+}
+
+/* Main dashboard surfaces */
+html[data-theme="dark"] body {
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .metric-card,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .project-admin-card,
+html[data-theme="dark"] .service-admin-card,
+html[data-theme="dark"] .site-block,
+html[data-theme="dark"] .modal-dialog,
+html[data-theme="dark"] .toast {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .sidebar-footer,
+html[data-theme="dark"] .status-indicator,
+html[data-theme="dark"] .btn-action,
+html[data-theme="dark"] .data-table th,
+html[data-theme="dark"] .modal-footer,
+html[data-theme="dark"] .slide-card,
+html[data-theme="dark"] .single-card,
+html[data-theme="dark"] .slot-tile {
+  background: var(--theme-surface-soft);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .nav-item,
+html[data-theme="dark"] .user-name,
+html[data-theme="dark"] .mobile-toggle,
+html[data-theme="dark"] .topbar h1,
+html[data-theme="dark"] .metric-data h2,
+html[data-theme="dark"] .card-header h3,
+html[data-theme="dark"] .project-card-content h3,
+html[data-theme="dark"] .single-card h4,
+html[data-theme="dark"] .modal-header h3,
+html[data-theme="dark"] .data-table td,
+html[data-theme="dark"] .dropzone p,
+html[data-theme="dark"] .service-picker label,
+html[data-theme="dark"] .site-block-head h3 {
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .nav-item:hover,
+html[data-theme="dark"] .data-table tbody tr:hover,
+html[data-theme="dark"] .btn-card-action:hover {
+  background: var(--theme-hover);
+}
+
+html[data-theme="dark"] .nav-item.active {
+  background: var(--primary-light);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .data-table td,
+html[data-theme="dark"] .data-table th,
+html[data-theme="dark"] .card-header,
+html[data-theme="dark"] .project-card-actions {
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .form-group input,
+html[data-theme="dark"] .form-group select,
+html[data-theme="dark"] .form-group textarea,
+html[data-theme="dark"] .search-box,
+html[data-theme="dark"] .search-box input,
+html[data-theme="dark"] .service-picker select,
+html[data-theme="dark"] .slot-empty {
+  background: var(--theme-input);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .form-group label,
+html[data-theme="dark"] .tab-intro,
+html[data-theme="dark"] .service-drop,
+html[data-theme="dark"] .project-card-content p,
+html[data-theme="dark"] .site-block-head p,
+html[data-theme="dark"] .preview-stage figcaption {
+  color: var(--theme-text-muted);
+}
+
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] .btn-sidebar,
+html[data-theme="dark"] .btn-card-action,
+html[data-theme="dark"] .msg-filter-btn {
+  background: var(--theme-surface-soft);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .btn-secondary:hover,
+html[data-theme="dark"] .btn-sidebar:hover {
+  background: var(--theme-hover);
+}
+
+html[data-theme="dark"] .search-box input {
+  border: none;
+}
+
+html[data-theme="dark"] .dropzone,
+html[data-theme="dark"] .service-drop {
+  background: var(--theme-surface-soft);
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .project-card-image,
+html[data-theme="dark"] .existing-image-card,
+html[data-theme="dark"] .service-photo-item,
+html[data-theme="dark"] .slide-thumb,
+html[data-theme="dark"] .single-thumb,
+html[data-theme="dark"] .slot-thumb {
+  background: var(--theme-surface-soft);
+}
+
+html[data-theme="dark"] .settings-row {
+  border-color: var(--theme-border);
+}
+
+html[data-theme="dark"] .alert-box.success {
+  background: var(--success-bg);
+  color: #6ee7b7;
+  border: 1px solid #16634d;
+}
+
+html[data-theme="dark"] .alert-box.error {
+  background: var(--danger-bg);
+  color: #fca5a5;
+  border-color: #7f303a;
+}
+
+/* Settings layout */
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--theme-border);
+}
+
+.settings-row p {
+  margin-top: 5px;
+  font-size: 0.88rem;
+  color: var(--theme-text-muted);
+}
+
+.settings-form {
+  max-width: 520px;
+}
+
+.settings-form button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Smooth theme transition */
+.app-container,
+.app-container * {
+  transition-property: background-color, color, border-color, box-shadow;
+  transition-duration: 0.2s;
+}
+
+/* Mobile settings layout */
+@media (max-width: 600px) {
+  .settings-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .settings-row button {
+    width: 100%;
+  }
+}
+/* ==================================================
+   PASSWORD VISIBILITY TOGGLE
+   ================================================== */
+
+.password-field {
+  position: relative;
+  width: 100%;
+}
+
+.password-field input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  padding: 8px;
+  font-size: 15px;
+  z-index: 2;
+}
+
+.password-toggle:hover {
+  color: var(--primary);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+
+html[data-theme="dark"] .password-toggle {
+  color: #a3b1c2;
+}
+
+html[data-theme="dark"] .password-toggle:hover {
+  color: #ffffff;
+}
+
+/* ==================================================
+   LOGIN FORM — INPUT CONSISTENCY FIX
+   ================================================== */
+
+/* Consistent login labels */
+.auth-form .form-group label {
+  color: #334155;
+  font-weight: 600;
+}
+
+/* Apply identical styling to email and password */
+.auth-form input[type="email"],
+.auth-form input[type="password"],
+.auth-form input[type="text"] {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  box-shadow: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Leave room for the password visibility icon */
+.auth-form .password-field input {
+  padding-right: 48px;
+}
+
+/* Consistent focus state */
+.auth-form input[type="email"]:focus,
+.auth-form input[type="password"]:focus,
+.auth-form input[type="text"]:focus {
+  border-color: #003366;
+  box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.12);
+}
+
+/* Prevent Chrome autofill from creating a grey input */
+.auth-form input:-webkit-autofill,
+.auth-form input:-webkit-autofill:hover,
+.auth-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #1e293b;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  box-shadow: 0 0 0 1000px #ffffff inset;
+  border: 1px solid #cbd5e1;
+  transition: background-color 99999s ease-in-out 0s;
+}
+
+/* Password visibility icon */
+.auth-form .password-toggle {
+  color: #64748b;
+  background: transparent;
+}
+
+.auth-form .password-toggle:hover {
+  color: #003366;
+}
+/* Login password spacing */
+.auth-form .form-group {
+  margin-bottom: 22px;
+}
+
+.auth-form .btn-primary[type="submit"] {
+  margin-top: 4px;
+}

@@ -198,7 +198,37 @@ const ACTIONS = {
 };
 
 function setupEventListeners() {
+    // Password visibility controls
+  document.querySelectorAll('.password-toggle').forEach((button) => {
+    button.addEventListener('click', () => {
+      const targetId = button.dataset.passwordTarget;
+      const passwordInput = $(targetId);
+
+      if (!passwordInput) return;
+
+      const isVisible = passwordInput.type === 'text';
+
+      passwordInput.type = isVisible ? 'password' : 'text';
+
+      button.innerHTML = isVisible
+        ? '<i class="fa-solid fa-eye"></i>'
+        : '<i class="fa-solid fa-eye-slash"></i>';
+
+      button.setAttribute(
+        'aria-label',
+        isVisible ? 'Show password' : 'Hide password'
+      );
+
+      button.setAttribute('aria-pressed', String(!isVisible));
+    });
+  });
   $('loginForm').addEventListener('submit', handleLogin);
+    // Settings: password management and appearance
+  $('changePasswordForm').addEventListener('submit', handleChangePassword);
+  $('themeToggle').addEventListener('click', toggleTheme);
+
+  // Restore the saved dashboard theme
+  applyTheme(localStorage.getItem('apice_admin_theme') || 'light');
 
   $('logoutBtn').addEventListener('click', async () => {
     try { await api('/api/auth/logout', { method: 'POST' }); } catch (e) { /* stateless: nothing to undo */ }
@@ -277,7 +307,7 @@ function switchTab(tabId) {
   document.querySelectorAll('.sidebar-nav .nav-item').forEach(item => item.classList.toggle('active', item.dataset.tab === tabId));
   document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.toggle('active', pane.id === 'tab-' + tabId));
 
-  const titles = { overview: 'Dashboard Overview', projects: 'Project Management', services: 'Service Photos', site: 'Site Images', messages: 'Customer Inquiries' };
+  const titles = { overview: 'Dashboard Overview', projects: 'Project Management', services: 'Service Photos', site: 'Site Images', messages: 'Customer Inquiries', settings: 'Administrator Settings' };
   $('pageTitle').textContent = titles[tabId] || 'Admin Portal';
 
   if (tabId === 'overview') loadDashboardData();
@@ -286,7 +316,109 @@ function switchTab(tabId) {
   if (tabId === 'site') loadSiteImages();
   if (tabId === 'messages') loadMessages();
 }
+// ================= SETTINGS: THEME =================
 
+function applyTheme(theme) {
+  const selected = theme === 'dark' ? 'dark' : 'light';
+
+  document.documentElement.dataset.theme = selected;
+
+  const button = $('themeToggle');
+
+  if (button) {
+    button.innerHTML = selected === 'dark'
+      ? '<i class="fa-solid fa-sun"></i> Light Mode'
+      : '<i class="fa-solid fa-moon"></i> Dark Mode';
+
+    button.setAttribute(
+      'aria-label',
+      selected === 'dark'
+        ? 'Switch to light mode'
+        : 'Switch to dark mode'
+    );
+  }
+}
+
+function toggleTheme() {
+  const current = document.documentElement.dataset.theme || 'light';
+  const next = current === 'dark' ? 'light' : 'dark';
+
+  try {
+    localStorage.setItem('apice_admin_theme', next);
+  } catch (error) {
+    console.warn('Could not save theme preference.', error);
+  }
+
+  applyTheme(next);
+}
+
+
+// ================= SETTINGS: CHANGE PASSWORD =================
+
+async function handleChangePassword(e) {
+  e.preventDefault();
+
+  const currentPassword = $('currentPassword').value;
+  const newPassword = $('newPassword').value;
+  const confirmPassword = $('confirmPassword').value;
+  const feedback = $('passwordFeedback');
+
+  feedback.style.display = 'none';
+
+  if (newPassword.length < 12) {
+    showPasswordFeedback('New password must contain at least 12 characters.', 'error');
+    return;
+  }
+
+  if (new TextEncoder().encode(newPassword).length > 72) {
+    showPasswordFeedback('New password must not exceed 72 UTF-8 bytes.', 'error');
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    showPasswordFeedback('The new passwords do not match.', 'error');
+    return;
+  }
+
+  if (newPassword === currentPassword) {
+    showPasswordFeedback('Choose a password different from your current password.', 'error');
+    return;
+  }
+
+  const button = e.submitter || e.target.querySelector('button[type="submit"]');
+  button.disabled = true;
+
+  try {
+    const result = await api('/api/auth/change-password', {
+      method: 'POST',
+      json: { currentPassword, newPassword }
+    });
+
+    e.target.reset();
+
+    showPasswordFeedback(
+      result.message || 'Password changed successfully.',
+      'success'
+    );
+
+    showToast('Administrator password updated successfully.', 'success');
+
+  } catch (error) {
+    if (error.status !== 401) {
+      showPasswordFeedback(error.message, 'error');
+    }
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function showPasswordFeedback(message, type) {
+  const feedback = $('passwordFeedback');
+
+  feedback.textContent = message;
+  feedback.className = 'alert-box ' + type;
+  feedback.style.display = 'block';
+}
 // ================= DASHBOARD =================
 
 async function loadDashboardData() {

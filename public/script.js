@@ -323,7 +323,7 @@ function renderStaticProjects(container) {
   ADMIN-MANAGED IMAGES — hero slider, About image, team photos
 ==================================================*/
 
-const HERO_INTERVAL_MS = 6000;
+const HERO_INTERVAL_MS = 10000;
 let heroTimer = null;
 
 function buildHeroSlider(slides) {
