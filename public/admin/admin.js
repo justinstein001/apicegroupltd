@@ -1085,7 +1085,7 @@ async function viewMessageDetails(id) {
       </div>
       <div>
         <label style="font-weight: 600; color: var(--slate-700); display: block; margin-bottom: 6px;">Message:</label>
-        <div style="white-space: pre-wrap; line-height: 1.6; background: #fff; padding: 16px; border: 1px solid var(--slate-200); border-radius: var(--radius-md); color: var(--slate-800);">${escapeHtml(msg.message)}</div>
+        <div style="white-space: pre-wrap; line-height: 1.6; background: var(--theme-surface-soft); padding: 16px; border: 1px solid var(--theme-border); border-radius: var(--radius-md); color: var(--theme-text);">${escapeHtml(msg.message)}</div>
       </div>`;
 
     $('messageDetailFooter').innerHTML = `
