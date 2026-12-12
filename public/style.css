@@ -59,6 +59,8 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -66,7 +68,7 @@ body {
   background-color: var(--light);
   color: var(--slate-800);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   max-width: 100%;
   position: relative;
@@ -301,7 +303,8 @@ header.scrolled .menu-btn:hover {
   .nav-links {
     position: fixed;
     top: 0;
-    right: -100%;
+    right: 0;
+    transform: translate3d(100%, 0, 0);
     visibility: hidden;
     pointer-events: none;
     width: 290px;
@@ -313,13 +316,13 @@ header.scrolled .menu-btn:hover {
     padding: 96px 28px 40px;
     gap: 16px;
     box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
-    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.35s;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.35s;
     z-index: 1001;
     overflow-y: auto;
   }
 
   .nav-links.active {
-    right: 0;
+    transform: translate3d(0, 0, 0);
     visibility: visible;
     pointer-events: auto;
   }
@@ -2366,3 +2369,111 @@ img.fade-swap.swapping { opacity: 0; }
   .hero-slide { transition: opacity 0.4s linear; }
   .hero-slide.active img { animation: none; }
 }
+
+/*==================================================
+  MOBILE LAYOUT STABILITY
+  Prevent off-canvas and fixed-background repaint jitter.
+==================================================*/
+
+@media (max-width: 900px) {
+  /* Fixed attachment can cause visible page judder on mobile browsers. */
+  .stats {
+    background-attachment: scroll !important;
+  }
+
+  /* Allow grid/flex children to shrink to the available phone width. */
+  .container,
+  .service-container,
+  .project-container,
+  .why-container,
+  .team-container,
+  .contact-container,
+  .footer-container,
+  .hero-content,
+  .about-content,
+  .contact-info,
+  .contact-form {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Prevent media from imposing its intrinsic width on the page. */
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  /* Disable hover lift/scale effects on touch devices; they are not useful
+     without hover and can look like elements are jumping while tapped. */
+  .service-card:hover,
+  .why-card:hover,
+  .team-card:hover,
+  .project-card:hover {
+    transform: none;
+  }
+
+  .service-card:hover i,
+  .why-card:hover i,
+  .team-card:hover .team-image img,
+  .project-card:hover img,
+  .project-card:hover video.project-cover {
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .hero {
+    min-height: 100svh;
+    min-height: 100vh;
+  }
+
+  .project-container,
+  .service-container,
+  .why-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-form {
+    min-width: 0;
+    padding: 24px 16px;
+  }
+
+  .info-box > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .footer,
+  .contact-section,
+  .projects,
+  .services,
+  .why-us,
+  .about,
+  .team {
+    overflow-x: clip;
+  }
+}
+
+/* Respect the device motion preference and reduce continuous movement. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .whatsapp-btn,
+  .scroll-down,
+  .hero-content,
+  .reveal,
+  .hero-slide.active img {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
